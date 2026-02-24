@@ -60,6 +60,16 @@ body {
   top: 0;
   z-index: 1000;
   box-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
+  /* si le logo est en arrière-plan du header, garder le blanc en fond pour lisibilité */
+}
+
+/* affiche le logo en grand dans la zone hero */
+.hero {
+  background-image: url("Recréer et vectorise.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  /* conserver l'effet de superposition dorée existant */
 }
 
 .header-container {
@@ -182,7 +192,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--black) 0%, var(--black-light) 100%);
+  background:
+    linear-gradient(135deg, var(--black) 0%, var(--black-light) 100%),
+    url("Recréer et vectorise.png") no-repeat center/contain;
+  background-blend-mode: overlay;
   overflow: hidden;
 }
 
@@ -296,6 +309,10 @@ body {
    ============================================ */
 
 .products-section {
+  position: relative;
+  background: var(--white) url("Recréer et vectorise.png") no-repeat center 20px/ auto 150px;
+  background-blend-mode: lighten;
+
   max-width: 1400px;
   margin: 0 auto;
   padding: var(--spacing-xl) 2rem;
